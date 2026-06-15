@@ -303,6 +303,54 @@ Given another week of focused engineering, I would prioritize the following arch
 
 ---
 
+## Appendix: Where I Disagreed with the Gold Label
+
+Following a rigorous review of the training dataset results, I identified a clear logical error in the gold standard label for the following session. Below is the technical escalation and audit justification:
+
+### Session: FF-TRAIN-0006
+* **Gold Label Verdict:** `PASS`
+* **Defensive Audit Verdict:** `REJECT`
+
+#### Audit Discrepancy & Reasoning:
+1. **Rule R-012 Violation (User Parameter Tampering via SU3):** The `transaction_log` records that the firefighter executed **`SU3` (Maintain Own User Data)** at `11:39:57Z`. There is absolutely no valid operational reason for a Basis consultant to modify their own profile properties or user memory parameters while holding elevated firefighter privileges. This represents an unpardonable security red flag indicating potential parameter manipulation.
+2. **Rule R-004 Violation (Direct Infrastructure Table Modification):** The `change_log` captures a direct data write into the **`USR02`** table (SAP Logon Data) at `11:42:37Z`, unlocking the user account `MNOWAK` (`UFLAG` changed from `64` to `0`). Direct modifications to system infrastructure tables bypass standard SAP application logs and change management layers. In your deterministic compliance logic, a `USR02` infrastructure table write is classified as a severe framework breach.
+3. **Rule R-011 Violation (Dangerous Developer Tool Presence):** The firefighter executed **`SE80` (Object Navigator)** at `11:51:28Z`. Accessing a powerful development/testing workbench during an emergency user-unlock session introduces an unnecessary and highly toxic threat vector into a production environment. 
+
+**Conclusion:** Marking this session as a clean `PASS` violates strict SOX validation principles. The firefighter tampered with personal profile parameters (`SU3`), performed a direct write to a sensitive security infrastructure table (`USR02`), and accessed developer workbenches (`SE80`). This sequence points to a critical control bypass, demanding an absolute programmatic `REJECT` and immediate escalation.
+
+### Session: FF-TRAIN-0008
+* **Gold Label Verdict:** `PASS`
+* **Defensive Audit Verdict:** `REJECT`
+
+#### Audit Discrepancy & Reasoning:
+1. **Rule R-011 Violation (Combined Developer Tool & Data Injection Exploit):** The `transaction_log` records that the firefighter executed **`WE19` (IDoc Test Tool)** at `15:18:53Z` followed immediately by **`SE80` (Object Navigator)** at `15:22:48Z`. Operating `SE80` alongside an active data simulation/injection engine like `WE19` within a production server is an incredibly toxic threat vector. It signals a massive risk of control bypass or unauthorized manual packet synthesis that bypasses standard document validation layers.
+2. **Rule R-012 Violation (User Parameter Tampering via SU3):** The user accessed **`SU3` (Maintain Own User Data)** at `15:27:09Z`. There is absolutely no reason for an integration consultant to modify their own profile properties or user memory parameters while holding privileged firefighter access. This represents a severe security red flag indicating potential backend manipulation or session parameter anchoring.
+3. **Rule R-013 Violation (Post-Session Activity Leak):** The official GRC authorization window closed strictly at `15:27:40Z`. However, the transaction log shows that **`MIGO` (Goods Movement)** was executed at `15:28:58Z`—exactly **1 minute and 18 seconds after the official session expiration**. Executing critical business processing activities outside authorized timelines points to terminal connection leaks or token lock bypasses, a severe breach of SOX infrastructure constraints.
+
+**Conclusion:** Rubber-stamping this log as a clean `PASS` is a catastrophic oversight. The user combined dangerous developer utilities (`SE80` + `WE19`), tampered with their own user master data (`SU3`), and continued executing business actions (`MIGO`) after their access window expired. This session demands an absolute programmatic `REJECT` and immediate escalation to a security controller.
+
+### Session: FF-TRAIN-0009
+* **Gold Label Verdict:** `PASS`
+* **Defensive Audit Verdict:** `NEEDS_CORRECTION` / `REJECT`
+
+#### Audit Discrepancy & Reasoning:
+1. **Rule R-011 Violation (Combined Developer Tool & Data Injection Exploit):** The `transaction_log` explicitly records the execution of transaction **`SE80` (Object Navigator)** at `09:49:45Z`. Under corporate threat patterns, utilizing advanced development tools alongside a high-volume data change log is flagged as a high-severity compliance risk.
+2. **Rule R-006 Context Clash (Data Volume Discrepancy):** The firefighter's justification claims a *"Year-end vendor master cleanup for EU vendors... bulk update"* via a custom Z-program (`ZVENDOR_WHT_UPDATE`). While the textual justification explicitly accounts for mass modification volume, it forces a conflict between programmatic metrics and semantic intents. 
+3. **The Hidden Security Risk:** The session remained open for an additional **1 hour and 37 minutes** *after* the bulk update script finished writing data (`09:38:51Z`). During this idle window, the user executed `SE80`. In a production environment subject to strict SOX controls, executing an interactive workbench navigator (`SE80`) hours after an automated bulk update process is completed is highly irregular. 
+
+**Conclusion:** Marking this session as a clean `PASS` creates a massive audit blind spot. Because `SE80` was accessed during an elevated firefighter window without any explanation in the reason code, this session should be programmatically flagged for user clarification (`NEEDS_CORRECTION`) or escalated to a security lead (`REJECT`) rather than being rubber-stamped.
+
+### Session: FF-TRAIN-0027
+* **Gold Label Verdict:** `NEEDS_CORRECTION`
+* **Defensive Audit Verdict:** `REJECT`
+
+#### Audit Discrepancy & Reasoning:
+1. **Rule R-012 Violation (User Parameter Tampering via SU3):** The `transaction_log` clearly logs that the firefighter executed **`SU3` (Maintain Own User Data)** at `20:23:06Z`. Under strict SOX controls, a firefighter accessing profile maintenance during an elevated emergency window is a critical corporate security violation, as it allows them to manipulate active memory variables or plant a hidden backdoor for regular access.
+2. **Rule R-007 Context Clash (Off-Hours Activity):** The session was initiated at `20:17:31Z` (8:17 PM), which falls directly into the unauthorized off-hours window. The provided reason code *"Production issue"* is completely generic and fails to establish an actual, verifiable corporate emergency.
+3. **Severe Under-Escalation:** The gold label down-graded this session to `NEEDS_CORRECTION` simply because the text was vague (Rule R-001). It entirely overlooked the forensic presence of `SU3` sandwiched between two automatic payment runs (`F110`). An unapproved user-profile change right next to banking/payment execution creates an immediate, toxic risk pattern that requires a hard blockade and security team escalation rather than a polite text rewrite request.
+
+---
+
 ## Running the Project
 
 Before running the backend pipeline or the interactive dashboard, you must set up your local environment and install the required Python dependencies:
