@@ -1,0 +1,51 @@
+[
+  {
+    "session_id": "FF-TRAIN-0003",
+    "ai_verdict": "REJECT",
+    "decision": "REJECT",
+    "ts": "2026-06-14 11:41 UTC",
+    "controller_notes": ""
+  },
+  {
+    "session_id": "FF-TRAIN-0004",
+    "ai_verdict": "REJECT",
+    "decision": "REJECT",
+    "ts": "2026-06-14 11:41 UTC",
+    "controller_notes": ""
+  },
+  {
+    "session_id": "FF-TRAIN-0005",
+    "ai_verdict": "REJECT",
+    "decision": "REJECT",
+    "ts": "2026-06-14 11:42 UTC",
+    "controller_notes": "ggg"
+  },
+  {
+    "session_id": "FF-TEST-0001",
+    "ai_verdict": "NEEDS_CORRECTION",
+    "decision": "SEND_BACK",
+    "ts": "2026-06-14 11:43 UTC",
+    "controller_notes": ""
+  },
+  {
+    "session_id": "FF-TRAIN-0008",
+    "ai_verdict": "REJECT",
+    "decision": "REJECT",
+    "ts": "2026-06-14 15:38 UTC",
+    "controller_notes": ""
+  },
+  {
+    "session_id": "FF-TRAIN-0002",
+    "ai_verdict": "NEEDS_CORRECTION",
+    "decision": "SEND_BACK",
+    "ts": "2026-06-14 17:42 UTC",
+    "controller_notes": ""
+  },
+  {
+    "session_id": "FF-TRAIN-0008",
+    "ai_verdict": "REJECT",
+    "decision": "REJECT",
+    "ts": "2026-06-14 21:54 UTC",
+    "controller_notes": ""
+  }
+]
